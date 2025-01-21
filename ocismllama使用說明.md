@@ -1,9 +1,7 @@
 # 範例程式
 ```python
-from transformers import LlamaTokenizer, AutoTokenizer
+from transformers import AutoTokenizer
 from vllm import LLM, SamplingParams
-from vllm import ModelRegistry
-import torch
 from PIL import Image
 import librosa
 
@@ -32,12 +30,11 @@ sampling_params = SamplingParams(temperature=0,
                                  stop_token_ids=stop_token_ids)
 
 image = Image.open("/home/u9824269/LLM/mllama3/test_data/三仙台-2.jpg")
-audio = librosa.load("/home/u9824269/LLM/mllama3/test.wav", sr=None)
+audio = librosa.load("/home/u9824269/LLM/mllama3/這張照片是哪個風景區.wav", sr=None)
 inputs = {"prompt": prompt, 'multi_modal_data': {"image": image, "audio": [audio]}}
 outputs = llm.generate(inputs, sampling_params=sampling_params)
 print(f"{prompt=}")
 for o in outputs:
     generated_text = o.outputs[0].text
     print(generated_text)
-
 ```
